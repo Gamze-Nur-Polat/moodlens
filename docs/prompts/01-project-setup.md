@@ -1,23 +1,43 @@
 # Prompt 01: Proje kurulumu
 
-**Girdi dokümanları:** 02, 03, 05
-
-**Çıktı:** `pubspec.yaml`, `android/`, `lib/core`, `lib/widgets`, `lib/app.dart`
+**Gereksinimler:** NFR-03, NFR-04, NFR-05, NFR-06
+**Girdi dokümanları:** 00-common-rules, 02, 03, 05
+**İlgili kod:** `pubspec.yaml`, `android/`, `lib/core/`, `lib/widgets/common.dart`, `lib/app.dart`
 
 ## Prompt
 
-Flutter 3.47 ile yalnızca Android hedefleyen `moodlens` projesini kur. Paket adı `com.gamzenurpolat.moodlens`, en düşük Android API 24.
+### Görev
+Yalnızca Android hedefleyen `moodlens` projesinin iskeletini, temasını ve ortak bileşenlerini oluştur.
 
-- Durum yönetimi Riverpod, backend Firebase Auth ve Firestore olsun.
-- Bakımı süren ve Android Gradle Plugin 9 ile uyumlu paketleri seç.
-- Açık ve koyu temalı Material 3 kur, arayüz dili Türkçe olsun.
-- Loading, Error ve Empty durumlarını gösteren tek bir `AsyncView`; işlem sonucunu bildiren ve 20 saniyede zaman aşımına uğrayan tek bir `runAction` yaz.
-- Firebase hata kodlarını Türkçe, anlaşılır mesajlara çevir.
-- İçeriği geniş ekranda 640 pikselle sınırla.
+### Veri modeli
+- Bu adımda koleksiyon oluşturulmaz.
 
-Ortak kurallar: Katmanlar ve kod kuralları için docs/03, veri alanları için docs/04, ekran kuralları için docs/05, yetkiler için docs/06 esas alınır. Dokümanda olmayan özellik ekleme. Belirsiz bir nokta varsa varsayım yapmadan sor.
+### Ekran ve davranış
+- Material 3, ana renk `#2F6F73`, açık ve koyu tema.
+- `PageBody` içeriği 640 pikselle sınırlar ve ortalar.
+- `AsyncView` yükleniyor, hata ve boş durumlarını tek biçimde gösterir.
+
+### İş kuralları
+- Paket adı `com.gamzenurpolat.moodlens`, en düşük Android API 24.
+- Uygulama dili Türkçedir; tarih ve saat seçiciler de Türkçe görünür.
+
+### Backend iletişimi
+- Firebase ayarları `lib/firebase_options.dart` dosyasından okunur.
+
+### Yetkilendirme
+- Bu adımda yetki denetimi yoktur.
+
+### Hata yönetimi ve doğrulama
+- `runAction` hatayı yakalar, 20 saniyede zaman aşımına uğrar ve sonucu alt mesajla bildirir.
+- Firebase hata kodları Türkçe mesaja çevrilir; bilinmeyen kod parantez içinde gösterilir.
+
+### Diğer modüllerle ilişki
+- Bütün modüller buradaki bileşenleri kullanır.
+
+### Test senaryoları
+- Tarih, arama ve doğrulama fonksiyonları için birim testi yaz.
 
 ## Kabul ölçütleri
 
-- `flutter analyze` uyarı vermez.
-- Uygulama açılır, oturum kapalıyken Giriş ekranı gelir.
+- `flutter analyze` hatasızdır.
+- Oturum kapalıyken uygulama Giriş ekranıyla açılır.

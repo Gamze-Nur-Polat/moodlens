@@ -1,24 +1,42 @@
-# Prompt 02: Veritabanı ve güvenlik kuralları
+# Prompt 02: Veri modelleri ve başlangıç verileri
 
-**Girdi dokümanları:** 04, 06
-
-**Çıktı:** `lib/models`, `firestore.rules`, başlangıç verileri
+**Gereksinimler:** FR-01 - FR-19
+**Girdi dokümanları:** 00-common-rules, 04
+**İlgili kod:** `lib/models/`, `AdminRepository.seedInitialData`
 
 ## Prompt
 
-docs/04 içindeki 16 koleksiyon için değişmez Dart modelleri ve Firestore güvenlik kurallarını yaz.
+### Görev
+docs/04 içindeki 16 koleksiyonun Dart modellerini ve ilk kurulum verilerini oluştur.
 
-- Varsayılan davranış ret olsun. Her izin; oturum, hesabın açık olması, `roles.permissions` içindeki yetki ve belge sahipliğiyle denetlensin.
-- Alan uzunluklarını, yoğunluk aralığını ve geçerli duygu kimliklerini doğrula.
-- Sahiplik alanları güncellemede değiştirilemesin.
-- Danışan yalnızca atanmış danışmanıyla paylaşabilsin.
-- Admin günlükleri ve seans notlarını okuyamasın.
-- Admin için rolleri, duygu türlerini ve egzersizleri yükleyen tek işlem hazırla.
-- Sorgular bileşik indeks gerektirmesin.
+### Veri modeli
+- Modeller: AppUser, AppRole, CounselorProfile, ClientAssignment, AuditLog, EmotionType, EmotionPrediction, MoodEntry, JournalEntry, DailyStat, CareTask, Appointment, SessionNote, Exercise, AppNotification.
+- `emotion_types` sırası modelin çıkış sırasıyla aynıdır: angry, disgust, fear, happy, neutral, sad, surprise.
 
-Ortak kurallar: Katmanlar ve kod kuralları için docs/03, veri alanları için docs/04, ekran kuralları için docs/05, yetkiler için docs/06 esas alınır. Dokümanda olmayan özellik ekleme. Belirsiz bir nokta varsa varsayım yapmadan sor.
+### Ekran ve davranış
+- Ana sayfada, rol belgesi yoksa yalnızca admin'e **Başlangıç verilerini yükle** düğmesi gösterilir.
+
+### İş kuralları
+- Sahiplik ve oluşturma zamanı alanları sonradan değişmez.
+- Listelerde ek okuma yapmamak için kişi adları kopyalanır.
+
+### Backend iletişimi
+- Başlangıç verileri tek `WriteBatch` ile yazılır: 4 rol, 7 duygu türü, 4 egzersiz.
+- Sorgular bileşik indeks gerektirmez; sıralama istemcide yapılır.
+
+### Yetkilendirme
+- Başlangıç verilerini yalnızca `admin` rolü yazabilir.
+
+### Hata yönetimi ve doğrulama
+- Bilinmeyen randevu durumu `requested`, eksik `isActive` değeri `false` kabul edilir.
+- Henüz yazılmamış sunucu zamanı için geçici olarak cihaz saati kullanılır.
+
+### Diğer modüllerle ilişki
+- Bütün modüller bu modelleri kullanır.
+
+### Test senaryoları
+- Eksik alanlı belgeyle model oluşturmayı dene.
 
 ## Kabul ölçütleri
 
-- Kurallar Firebase konsolunda hatasız yayınlanır.
-- R-01 ile R-06 arası testler beklenen sonucu verir.
+- Başlangıç verileri yüklendikten sonra dört rol de Roller ekranında görünür.

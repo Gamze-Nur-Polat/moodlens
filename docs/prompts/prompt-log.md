@@ -1,15 +1,21 @@
 # Prompt Kaydı
 
-Yapay zekâya verilen prompt'lar ve projeye etkileri burada tutulur.
+Geliştirme sırasında yapay zekâya (Claude) verilen istekler ve projeye etkileri. Tırnak içindekiler verilen ifadenin kendisidir, diğerleri özettir.
 
-| No | Tarih | Araç | Prompt özeti | Çıktı | İnceleme / değişiklik |
-|---|---|---|---|---|---|
-| 1 | 22.12.2026 | Claude | Ders duyurusu ve proje fikri verildi | 4 rol, 17 koleksiyon, 18 ekran içeren kapsam taslağı | Taslak öğrenci tarafından onaylandı |
-| 2 | 22.12.2026 | Claude | Onaylanan kapsamın 3 haftaya yayılması istendi | README, 00-project-plan.md, 01-project-overview.md | Öğrenci incelemesi bekleniyor |
-| 3 | 22.12.2026 | Claude | Uygulama adının MoodLens olması ve takvimin haftada 2 güne göre düzenlenmesi istendi | Takvim ve kapsam yeniden düzenlendi | 30 Aralık'ta yeni takvimle değiştirildi |
-| 4 | 30.12.2026 | Claude | Teslime iki gün kaldığı için projenin iki günde bitirilmesi istendi | 02-07 dokümanları, modül ve prompt dokümanları, uygulama kodu, güvenlik kuralları, birim testleri | Statik analiz hatasız; cihaz ve Firebase testleri bekleniyor |
+| No | Tarih | İstek | Çıktı ve etkisi | İnceleme |
+|---|---|---|---|---|
+| 1 | 22.12.2026 | Ders duyurusu ve proje fikri: "yüz ifadelerinden duygu analizi yapan, kişisel duygu günlüğü ve danışman takibi sunan mobil iyi oluş uygulaması" | 4 rol, 17 koleksiyon ve 18 ekranlık kapsam taslağı | Taslak onaylandı |
+| 2 | 22.12.2026 | "bu taslağı onaylıyorum", 3 haftaya yayılması istendi | README, 00 ve 01 dokümanları | Yükleme öğrenci tarafından yapıldı |
+| 3 | 22.12.2026 | Eğitilmiş duygu modelinin mobil uygulamada kullanılması istendi | Model TFLite'a çevrildi, 86 MB'tan 7,3 MB'a indi | 28 örnek görüntüde özgün modelle aynı sonuç |
+| 4 | 22.12.2026 | "doğruluk oranını yükseltmek gerekli mi" | Mevcut modelle devam ve kullanıcı düzeltmesini zorunlu adım yapma kararı | Karar modules/emotion-analysis içine yazıldı |
+| 5 | 22.12.2026 | "uygulamanın adı moodlens olsun", haftada 2 gün çalışılacağı belirtildi | Ad ve takvim değişti | Takvim 30 Aralık'ta yeniden değişti |
+| 6 | 30.12.2026 | "proje için 2 günüm kaldı" | 02-07 ve modül dokümanları, uygulama kodu, güvenlik kuralları, birim testleri | Statik analiz hatasız |
+| 7 | 30.12.2026 | Firebase kurulumu tamamlandı, bağlantının yapılması istendi | `firebase_options.dart` dolduruldu | Uygulama emülatörde açıldı, kayıt çalıştı |
+| 8 | 30.12.2026 | Deneme hesaplarının rollerinin düzeltilmesi istendi | Roller ve danışman ataması uygulamanın admin ekranından düzeltildi | Dört rol de doğrulandı |
+| 9 | 30.12.2026 | Rol bazlı testlerin yapılması istendi | Sonuçlar 07-test-plan.md dosyasına yazıldı | Testler öğrenciyle birlikte yapıldı |
+| 10 | 30.12.2026 | "promptlar gözüme az göründü neden" | 8 prompt dokümanı 15 modül prompt'una, ortak kurallara ve değişiklik şablonuna genişletildi | Öğrenci incelemesi bekleniyor |
 
 ## Notlar
 
-- 4 numaralı istekte dokümanlar ve kod aynı çalışmada hazırlandı. 01-08 arasındaki prompt dokümanları modüllerin gereksinimlerini tanımlar; aynı çıktıyı modül modül yeniden üretmek ve sonraki değişiklikleri yönetmek için kullanılır.
+- 6 numaralı istekte dokümanlar ve kod aynı çalışmada üretildi. 01-15 arasındaki prompt dokümanları kod çalıştıktan sonra ayrıntılandırıldı; modülleri aynı kurallarla yeniden üretmek ve sonraki değişiklikleri yönetmek için kullanılır.
 - Üretim sırasında düzeltilenler: `tflite_flutter` artık geliştirilmediği için `flutter_litert` seçildi; genel istatistik sorgusu ek indeks gerektirmeyecek biçimde değiştirildi.
