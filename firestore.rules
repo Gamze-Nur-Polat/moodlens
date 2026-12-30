@@ -1,0 +1,251 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ---------- Ortak fonksiyonlar ----------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function me() {
+      return get(/databases/$(db)/documents/users/$(uid())).data;
+    }
+    function active() { return signedIn() && me().isActive == true; }
+    function isAdmin() { return active() && me().roleId == 'admin'; }
+
+    // Yetkiler merkezi olarak roles koleksiyonunda tutulur.
+    function can(permission) {
+      return active() && permission in
+        get(/databases/$(db)/documents/roles/$(me().roleId)).data.permissions;
+    }
+    function assignment(clientId) {
+      return get(/databases/$(db)/documents/client_assignments/$(clientId)).data;
+    }
+    function isCounselorOf(clientId) {
+      return assignment(clientId).counselorId == uid()
+        && assignment(clientId).isActive == true;
+    }
+    function isMyCounselor(counselorId) {
+      return assignment(uid()).counselorId == counselorId
+        && assignment(uid()).isActive == true;
+    }
+    function changedOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+    function unchanged(field) {
+      return request.resource.data[field] == resource.data[field];
+    }
+    function text(field, max) {
+      return request.resource.data[field] is string
+        && request.resource.data[field].size() <= max;
+    }
+    function validEmotion(id) {
+      return id in ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad', 'surprise'];
+    }
+    // Danışan yalnızca kendi danışmanıyla paylaşabilir.
+    function validShare() {
+      return request.resource.data.sharedWith == null
+        || isMyCounselor(request.resource.data.sharedWith);
+    }
+
+    // ---------- Kullanıcı ve rol yönetimi ----------
+    match /users/{userId} {
+      allow read: if signedIn() && uid() == userId;
+      allow read: if isAdmin() || can('users.manage');
+
+      // Herkes yalnızca danışan rolüyle kayıt olabilir.
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.keys().hasOnly(
+          ['email', 'displayName', 'roleId', 'isActive', 'createdAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.roleId == 'client'
+        && request.resource.data.isActive == true
+        && text('displayName', 80);
+
+      allow update: if active() && uid() == userId
+        && changedOnly(['displayName']) && text('displayName', 80);
+
+      // Yönetici kendi rolünü ve durumunu değiştiremez.
+      allow update: if uid() != userId
+        && changedOnly(['roleId', 'isActive'])
+        && (isAdmin()
+          || (can('users.manage')
+            && resource.data.roleId != 'admin'
+            && request.resource.data.roleId != 'admin'));
+    }
+
+    match /roles/{roleId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin()
+        && request.resource.data.permissions is list && text('name', 40);
+    }
+
+    match /client_assignments/{clientId} {
+      allow read: if signedIn() && uid() == clientId;
+      allow read: if can('clients.read') && resource.data.counselorId == uid();
+      allow read: if isAdmin() || can('assignments.manage');
+      allow create, update: if (isAdmin() || can('assignments.manage'))
+        && get(/databases/$(db)/documents/users/$(request.resource.data.counselorId)).data.roleId == 'counselor';
+      allow delete: if isAdmin() || can('assignments.manage');
+    }
+
+    match /counselor_profiles/{userId} {
+      allow read: if active();
+      allow create, update: if can('clients.read') && uid() == userId
+        && text('title', 80) && text('specialty', 120) && text('bio', 1000);
+    }
+
+    match /consents/{userId} {
+      allow read: if signedIn() && uid() == userId;
+      allow create: if signedIn() && uid() == userId
+        && request.resource.data.accepted == true && text('version', 20);
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAdmin() || can('audit.read');
+      allow create: if (isAdmin() || can('users.manage'))
+        && request.resource.data.actorId == uid() && text('action', 200);
+    }
+
+    // ---------- Duygu kayıtları ----------
+    match /emotion_types/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && validEmotion(id);
+    }
+
+    match /emotion_analyses/{id} {
+      allow read, delete: if active() && resource.data.userId == uid();
+      allow create: if can('moods.write')
+        && request.resource.data.userId == uid()
+        && validEmotion(request.resource.data.predictedEmotion)
+        && validEmotion(request.resource.data.finalEmotion)
+        && request.resource.data.confidence >= 0
+        && request.resource.data.confidence <= 1;
+    }
+
+    match /mood_entries/{id} {
+      allow read: if active() && resource.data.userId == uid();
+      allow read: if can('clients.read') && resource.data.sharedWith == uid();
+      allow create: if can('moods.write')
+        && request.resource.data.userId == uid()
+        && validEmotion(request.resource.data.emotionId)
+        && request.resource.data.intensity in [1, 2, 3, 4, 5]
+        && validShare();
+      allow update: if can('moods.write')
+        && resource.data.userId == uid() && unchanged('userId')
+        && unchanged('createdAt')
+        && validEmotion(request.resource.data.emotionId)
+        && request.resource.data.intensity in [1, 2, 3, 4, 5]
+        && validShare();
+      allow delete: if active() && resource.data.userId == uid();
+    }
+
+    match /journal_entries/{id} {
+      allow read: if active() && resource.data.userId == uid();
+      allow read: if can('clients.read') && resource.data.sharedWith == uid();
+      allow create: if can('moods.write')
+        && request.resource.data.userId == uid()
+        && validEmotion(request.resource.data.emotionId)
+        && text('title', 120) && text('content', 5000)
+        && validShare();
+      allow update: if can('moods.write')
+        && resource.data.userId == uid() && unchanged('userId')
+        && unchanged('createdAt')
+        && validEmotion(request.resource.data.emotionId)
+        && text('title', 120) && text('content', 5000)
+        && validShare();
+      allow delete: if active() && resource.data.userId == uid();
+    }
+
+    // Kimlik içermeyen günlük sayaçlar. Her yazma yalnızca 1 artırabilir.
+    match /daily_stats/{day} {
+      allow read: if can('stats.global.read');
+      allow create: if can('moods.write')
+        && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['total', 'counts'])
+        && request.resource.data.total == 1
+        && request.resource.data.counts.size() == 1;
+      allow update: if can('moods.write')
+        && changedOnly(['total', 'counts'])
+        && request.resource.data.total == resource.data.total + 1
+        && request.resource.data.counts.diff(resource.data.counts)
+          .affectedKeys().size() == 1;
+    }
+
+    // ---------- Danışman takibi ----------
+    match /tasks/{id} {
+      allow read: if active()
+        && (resource.data.clientId == uid() || resource.data.counselorId == uid());
+      allow create: if can('tasks.manage')
+        && request.resource.data.counselorId == uid()
+        && isCounselorOf(request.resource.data.clientId)
+        && text('title', 120) && text('description', 2000);
+      allow update: if can('tasks.manage')
+        && resource.data.counselorId == uid()
+        && unchanged('counselorId') && unchanged('clientId')
+        && text('title', 120) && text('description', 2000);
+      allow update: if can('tasks.complete')
+        && resource.data.clientId == uid()
+        && changedOnly(['isDone', 'doneAt'])
+        && request.resource.data.isDone is bool;
+      allow delete: if can('tasks.manage') && resource.data.counselorId == uid();
+    }
+
+    match /appointments/{id} {
+      allow read: if active()
+        && (resource.data.clientId == uid() || resource.data.counselorId == uid());
+      allow create: if can('appointments.manage')
+        && request.resource.data.counselorId == uid()
+        && isCounselorOf(request.resource.data.clientId)
+        && request.resource.data.status == 'planned'
+        && request.resource.data.startsAt is timestamp && text('note', 500);
+      allow create: if can('appointments.request')
+        && request.resource.data.clientId == uid()
+        && isMyCounselor(request.resource.data.counselorId)
+        && request.resource.data.status == 'requested'
+        && request.resource.data.startsAt is timestamp && text('note', 500);
+      allow update: if can('appointments.manage')
+        && resource.data.counselorId == uid()
+        && changedOnly(['status'])
+        && request.resource.data.status in ['planned', 'done', 'cancelled'];
+      allow update: if can('appointments.request')
+        && resource.data.clientId == uid()
+        && changedOnly(['status'])
+        && request.resource.data.status == 'cancelled';
+    }
+
+    match /session_notes/{id} {
+      allow read, delete: if can('session_notes.manage')
+        && resource.data.counselorId == uid();
+      allow create: if can('session_notes.manage')
+        && request.resource.data.counselorId == uid()
+        && isCounselorOf(request.resource.data.clientId)
+        && text('content', 5000);
+      allow update: if can('session_notes.manage')
+        && resource.data.counselorId == uid()
+        && changedOnly(['content']) && text('content', 5000);
+    }
+
+    match /exercises/{id} {
+      allow read: if active();
+      allow create, update: if (isAdmin() || can('exercises.manage'))
+        && text('title', 120) && text('description', 3000)
+        && request.resource.data.minutes is int;
+      allow delete: if isAdmin() || can('exercises.manage');
+    }
+
+    match /notifications/{id} {
+      allow read, delete: if active() && resource.data.userId == uid();
+      allow update: if active() && resource.data.userId == uid()
+        && changedOnly(['isRead']);
+      allow create: if active()
+        && request.resource.data.createdBy == uid()
+        && request.resource.data.isRead == false
+        && text('title', 120) && text('body', 500)
+        && (isCounselorOf(request.resource.data.userId)
+          || isMyCounselor(request.resource.data.userId)
+          || isAdmin());
+    }
+
+    // Yukarıda tanımlanmayan her şey varsayılan olarak reddedilir.
+  }
+}

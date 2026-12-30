@@ -1,5 +1,7 @@
 # 01 - Projeye Genel Bakış
 
+Uygulama adı: **MoodLens**
+
 ## 1. Amaç
 
 Kullanıcının duygularını düzenli olarak fark etmesine ve kaydetmesine yardımcı olmak; isterse seçtiği kayıtları danışmanıyla paylaşabilmesini sağlamak.
@@ -29,7 +31,7 @@ Yeni kayıt olan herkes danışan rolüyle başlar. Diğer rolleri yalnızca adm
 
 - Kayıt, giriş, oturum ve açık rıza onayı
 - Kamerayla duygu tahmini ve sonucun kullanıcı tarafından düzeltilmesi
-- Duygu günlüğü, etiketler ve istatistikler
+- Duygu günlüğü ve istatistikler
 - Danışan takibi, görev, egzersiz ve randevu
 - Uygulama içi bildirimler
 - Kullanıcı ve rol yönetimi
@@ -51,7 +53,7 @@ Yeni kayıt olan herkes danışan rolüyle başlar. Diğer rolleri yalnızca adm
 
 ## 6. Gizlilik ve güvenlik ilkeleri
 
-- Yüz görüntüsü cihazda işlenir, kaydedilmez ve sunucuya gönderilmez.
+- Yüz görüntüsü cihazda işlenir, sunucuya gönderilmez ve uygulamanın geçici kopyası analizden sonra silinir.
 - Kayıtlar varsayılan olarak özeldir; paylaşımı danışan açar ve geri alabilir.
 - Kamera kullanmak zorunlu değildir; duygu elle de seçilebilir.
 - Yetkiler hem arayüzde hem Firestore güvenlik kurallarında uygulanır.
@@ -59,7 +61,7 @@ Yeni kayıt olan herkes danışan rolüyle başlar. Diğer rolleri yalnızca adm
 
 ## 7. Başarı ölçütleri
 
-- En az 15 koleksiyon (planlanan: 17) ve en az 15 ekran (planlanan: 18)
+- En az 15 koleksiyon (gerçekleşen: 16) ve en az 15 ekran (gerçekleşen: 25)
 - Dört rolün yetkilerinin güvenlik kurallarıyla sınanması
 - Tüm veri ekranlarında Loading, Error ve Empty durumları
 - Android emülatöründe ve mümkünse gerçek cihazda çalışma
@@ -72,4 +74,4 @@ Yeni kayıt olan herkes danışan rolüyle başlar. Diğer rolleri yalnızca adm
 | Duygu modelinin düşük doğruluğu | Erken deneme, güven oranını gösterme, elle düzeltme |
 | Modelin farklı yüz ve ışık koşullarında farklı sonuç vermesi | Farklı koşullarda deneme, sınırlılığı dokümanda belirtme |
 | Hassas verinin yetkisiz okunması | Varsayılan ret kuralı ve kural testleri |
-| Üç haftalık süre | Haftalık takvim ve bir boş gün |
+| Sürenin iki güne inmesi | Önce temel akışlar, hazır ve bakımlı paketler, elle test listesi |
