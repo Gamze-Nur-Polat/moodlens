@@ -15,20 +15,20 @@ Sonuç sütununa test yapıldıktan sonra **Geçti** veya **Kaldı** ve tarih ya
 
 | No | Senaryo | Beklenen | Sonuç |
 |---|---|---|---|
-| T-01 | Onay vermeden kayıt olmaya çalış | Uyarı çıkar, hesap açılmaz | |
+| T-01 | Onay vermeden kayıt olmaya çalış | Uyarı çıkar, hesap açılmaz | Geçti, 31.12.2026 |
 | T-02 | Yanlış şifreyle giriş yap | "E-posta veya şifre hatalı" | Geçti, 30.12.2026 |
 | T-03 | Fotoğraf çek, tahmini değiştir, kaydet | Günlükte seçilen duygu görünür | |
 | T-04 | Yüz olmayan fotoğraf seç | "Yüz bulunamadı" uyarısı | |
-| T-05 | Günlük ekle, düzenle, ara, sil | Liste her adımda güncellenir | |
-| T-06 | Danışman atanmamışken paylaşmayı dene | Paylaşım kapalı görünür | |
+| T-05 | Günlük ekle, düzenle, ara, sil | Liste her adımda güncellenir | Geçti, 31.12.2026 |
+| T-06 | Danışman atanmamışken paylaşmayı dene | Paylaşım kapalı görünür | Geçti, 31.12.2026 |
 | T-07 | İki kayıt ekle, birini paylaş, danışman hesabıyla bak | Yalnızca paylaşılan kayıt görünür | Geçti, 30.12.2026 |
 | T-08 | Paylaşımı kapat, danışman hesabıyla bak | Kayıt danışmanda görünmez | Geçti, 30.12.2026 |
 | T-09 | Danışman görev verir, danışan tamamlar | Bildirim gelir, görev Tamamlanan'a geçer | Geçti, 30.12.2026 |
 | T-10 | Danışan randevu ister, danışman onaylar | Durum "Planlandı" olur | Geçti, 30.12.2026 |
-| T-11 | Admin bir hesabı kapatır | O hesapta "Hesabınız kapatılmış" çıkar | |
-| T-12 | Admin rol değiştirir | Menü yeni role göre değişir, işlem kaydı oluşur | |
+| T-11 | Admin bir hesabı kapatır | O hesapta "Hesabınız kapatılmış" çıkar | Geçti, 31.12.2026 |
+| T-12 | Admin rol değiştirir | Menü yeni role göre değişir, işlem kaydı oluşur | Geçti, 30.12.2026 |
 | T-13 | Gözlemci hesabıyla gir | Yalnızca istatistik ve profil görünür | Geçti, 30.12.2026 |
-| T-14 | İnterneti kapatıp kayıt ekle | Bağlantı uyarısı çıkar | |
+| T-14 | İnterneti kapatıp kayıt ekle | Bağlantı uyarısı çıkar | Geçti, 31.12.2026 |
 
 ## Güvenlik kuralı testleri
 
