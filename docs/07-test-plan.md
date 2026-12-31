@@ -18,7 +18,7 @@ Sonuç sütununa test yapıldıktan sonra **Geçti** veya **Kaldı** ve tarih ya
 | T-01 | Onay vermeden kayıt olmaya çalış | Uyarı çıkar, hesap açılmaz | Geçti, 31.12.2026 |
 | T-02 | Yanlış şifreyle giriş yap | "E-posta veya şifre hatalı" | Geçti, 30.12.2026 |
 | T-03 | Fotoğraf çek, tahmini değiştir, kaydet | Günlükte seçilen duygu görünür | |
-| T-04 | Yüz olmayan fotoğraf seç | "Yüz bulunamadı" uyarısı | |
+| T-04 | Yüz olmayan fotoğraf seç | "Yüz bulunamadı" uyarısı | Geçti, 31.12.2026 |
 | T-05 | Günlük ekle, düzenle, ara, sil | Liste her adımda güncellenir | Geçti, 31.12.2026 |
 | T-06 | Danışman atanmamışken paylaşmayı dene | Paylaşım kapalı görünür | Geçti, 31.12.2026 |
 | T-07 | İki kayıt ekle, birini paylaş, danışman hesabıyla bak | Yalnızca paylaşılan kayıt görünür | Geçti, 30.12.2026 |
