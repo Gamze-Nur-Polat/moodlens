@@ -40,6 +40,7 @@ class _JournalListScreenState extends ConsumerState<JournalListScreen> {
       ],
     ),
     floatingActionButton: FloatingActionButton.extended(
+      heroTag: null,
       onPressed: () => openScreen(context, const JournalEditScreen()),
       icon: const Icon(Icons.add),
       label: const Text('Kayıt ekle'),

@@ -70,6 +70,7 @@ class AppointmentsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Randevular')),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
         onPressed: () => _create(context, ref, asCounselor),
         icon: const Icon(Icons.add),
         label: Text(asCounselor ? 'Randevu oluştur' : 'Randevu iste'),

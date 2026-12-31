@@ -14,6 +14,7 @@ Geliştirme sırasında yapay zekâya (Claude) verilen istekler ve projeye etkil
 | 8 | 30.12.2026 | Deneme hesaplarının rollerinin düzeltilmesi istendi | Roller ve danışman ataması uygulamanın admin ekranından düzeltildi | Dört rol de doğrulandı |
 | 9 | 30.12.2026 | Rol bazlı testlerin yapılması istendi | Sonuçlar 07-test-plan.md dosyasına yazıldı | Testler öğrenciyle birlikte yapıldı |
 | 10 | 30.12.2026 | "promptlar gözüme az göründü neden" | 8 prompt dokümanı 15 modül prompt'una, ortak kurallara ve değişiklik şablonuna genişletildi | Öğrenci incelemesi bekleniyor |
+| 11 | 31.12.2026 | "uygulama çok yavaş çalışıyor bunun bir çözümü yok mu" | Açılmış sekmeler bellekte tutuldu, sekme değiştirince veri yeniden yüklenmiyor | Statik analiz ve birim testleri geçti; cihazda denenecek |
 
 ## Notlar
 

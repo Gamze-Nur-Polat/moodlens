@@ -13,6 +13,7 @@ class ExercisesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     appBar: AppBar(title: const Text('Egzersizler')),
     floatingActionButton: FloatingActionButton.extended(
+      heroTag: null,
       onPressed: () => openScreen(context, const ExerciseEditScreen()),
       icon: const Icon(Icons.add),
       label: const Text('Egzersiz ekle'),

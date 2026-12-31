@@ -24,6 +24,9 @@ class HomeShell extends ConsumerStatefulWidget {
 class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
 
+  /// Açılmış sekmeler bellekte tutulur, geri dönünce yeniden yüklenmez.
+  final _visited = <String>{};
+
   @override
   Widget build(BuildContext context) {
     final perms = ref.watch(permissionsProvider);
@@ -64,9 +67,19 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       (Icons.person_outline, 'Profil', const ProfileScreen()),
     ];
     final index = _index.clamp(0, tabs.length - 1);
+    _visited.add(tabs[index].$2);
 
     return Scaffold(
-      body: tabs[index].$3,
+      body: IndexedStack(
+        index: index,
+        children: [
+          for (final t in tabs)
+            KeyedSubtree(
+              key: ValueKey(t.$2),
+              child: _visited.contains(t.$2) ? t.$3 : const SizedBox.shrink(),
+            ),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => _index = i),

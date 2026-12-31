@@ -66,6 +66,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
       appBar: AppBar(title: const Text('Görevler')),
       floatingActionButton: asCounselor
           ? FloatingActionButton.extended(
+              heroTag: null,
               onPressed: () => openScreen(context, const TaskEditScreen()),
               icon: const Icon(Icons.add),
               label: const Text('Görev ver'),
