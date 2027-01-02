@@ -14,9 +14,11 @@ Geliştirme sırasında yapay zekâya (Claude) verilen istekler ve projeye etkil
 | 8 | 30.12.2026 | Deneme hesaplarının rollerinin düzeltilmesi istendi | Roller ve danışman ataması uygulamanın admin ekranından düzeltildi | Dört rol de doğrulandı |
 | 9 | 30.12.2026 | Rol bazlı testlerin yapılması istendi | Sonuçlar 07-test-plan.md dosyasına yazıldı | Testler öğrenciyle birlikte yapıldı |
 | 10 | 30.12.2026 | "promptlar gözüme az göründü neden" | 8 prompt dokümanı 15 modül prompt'una, ortak kurallara ve değişiklik şablonuna genişletildi | Öğrenci incelemesi bekleniyor |
-| 11 | 31.12.2026 | "uygulama çok yavaş çalışıyor bunun bir çözümü yok mu" | Açılmış sekmeler bellekte tutuldu, sekme değiştirince veri yeniden yüklenmiyor | Statik analiz ve birim testleri geçti; cihazda denenecek |
+| 11 | 31.12.2026 | "uygulama çok yavaş çalışıyor bunun bir çözümü yok mu" | Açılmış sekmeler bellekte tutuldu, sekme değiştirince veri yeniden yüklenmiyor | Statik analiz ve birim testleri geçti; emülatör belleği de artırıldı, öğrenci hızlandığını doğruladı |
+| 12 | 02.01.2027 | "hocamızın önerisi promptların bölünerek klasörde tutulması" | 15 modül prompt'u 15 klasöre ve 50 adım prompt'una bölündü, 02 içindeki izlenebilirlik tablosu adımlara bağlandı | Bütün gereksinimlerin ve kod dosyalarının bir adıma bağlı olduğu denetlendi; öğrenci incelemesi bekleniyor |
 
 ## Notlar
 
 - 6 numaralı istekte dokümanlar ve kod aynı çalışmada üretildi. 01-15 arasındaki prompt dokümanları kod çalıştıktan sonra ayrıntılandırıldı; modülleri aynı kurallarla yeniden üretmek ve sonraki değişiklikleri yönetmek için kullanılır.
+- 12 numaralı istekteki bölme, kod tamamlandıktan sonra yapıldı. Adımlar çalışan koda göre yazıldı; kod bu adımlarla baştan üretilmedi.
 - Üretim sırasında düzeltilenler: `tflite_flutter` artık geliştirilmediği için `flutter_litert` seçildi; genel istatistik sorgusu ek indeks gerektirmeyecek biçimde değiştirildi.

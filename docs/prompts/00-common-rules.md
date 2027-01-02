@@ -1,6 +1,6 @@
 # Prompt 00: Ortak Kurallar
 
-Bu bölüm, aşağıdaki her modül prompt'unun başına eklenir.
+Bu bölüm, modül klasörlerindeki her adım prompt'unun başına eklenir.
 
 ## Rol ve bağlam
 
@@ -23,6 +23,6 @@ Flutter 3.47 ve Dart 3.13 ile MoodLens adlı Android uygulamasını geliştiriyo
 ## Çalışma biçimi
 
 - Dokümanlarda olmayan özellik ekleme. Belirsiz noktayı varsayma, sor.
-- Yalnızca istenen modülün dosyalarını değiştir. Ortak dosyada değişiklik gerekiyorsa önce belirt.
+- Yalnızca istenen adımı yap ve o adımın Çıktı bölümündeki dosyaları değiştir. Ortak dosyada değişiklik gerekiyorsa önce belirt.
 - Koleksiyon, yetki veya ekran değişirse `firestore.rules` ile docs/04, 05 ve 06'yı birlikte güncelle.
 - Çıktının sonunda değişen dosyaları ve yapılması gereken elle testleri listele.

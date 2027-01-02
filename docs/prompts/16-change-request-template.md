@@ -6,6 +6,7 @@ Yeni özellik veya hata düzeltmesi için bu şablon doldurulur ve 00-common-rul
 Değişiklik türü: özellik / hata
 İlgili gereksinim: FR-__
 İlgili modül dokümanı:
+İlgili prompt adımı: __.__
 
 Mevcut davranış:
 Beklenen davranış:
