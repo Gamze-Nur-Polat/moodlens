@@ -9,6 +9,7 @@ Takvim 30 Aralık'ta güncellendi. Önceki plan 12 Ocak'a kadar haftada 2 günd�
 | 22 Aralık | Kapsam, takvim, depo | README, 00, 01, prompt-log |
 | 30 Aralık | Gereksinim, mimari, veritabanı, modül ve prompt dokümanları; kod üretimi; Firebase kurulumu | docs/, lib/, firestore.rules |
 | 31 Aralık | Rol testleri, hata düzeltme, doküman ve kod tutarlılık kontrolü | 07-test-plan.md sonuçları, APK |
+| 2 Ocak | Promptların modül klasörlerine ve küçük adımlara bölünmesi | docs/prompts/ |
 
 ## Kapsam
 

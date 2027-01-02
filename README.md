@@ -58,4 +58,4 @@ Elle yapılacak rol ve ekran testleri: [docs/07-test-plan.md](docs/07-test-plan.
 | [06](docs/06-authentication-authorization.md) | Kimlik doğrulama ve yetkiler |
 | [07](docs/07-test-plan.md) | Test planı |
 | [modules](docs/modules/) | Modül gereksinimleri |
-| [prompts](docs/prompts/) | Prompt dokümanları ve prompt kaydı |
+| [prompts](docs/prompts/) | 15 modül klasöründe 50 adım prompt'u ve prompt kaydı |
